@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo ChatBot WhatsApp + OpenAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/axios@1.9.0/dist/axios.min.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <main class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Demo técnica</p>
+          <h1>ChatBot WhatsApp + OpenAI</h1>
+        </div>
+        <div class="tech-tags">
+          <span>API REST</span>
+          <span>JSON</span>
+          <span>Prompting</span>
+          <span>Tokens/Costos</span>
+        </div>
+      </header>
+
+      <section class="grid">
+        <aside class="panel config">
+          <h2>Configuración</h2>
+
+          <label>
+            Nombre cliente
+            <input id="customerName" type="text" placeholder="Ej: Andrea" />
+          </label>
+
+          <label>
+            Tipo de negocio
+            <input id="businessType" type="text" placeholder="Ej: Tienda de ropa" />
+          </label>
+
+          <label>
+            Método HTTP cliente
+            <select id="httpClient">
+              <option value="fetch">fetch</option>
+              <option value="axios">axios</option>
+            </select>
+          </label>
+
+          <button id="resetBtn" class="ghost" type="button">Reiniciar sesión</button>
+
+          <div class="meta">
+            <p><strong>Session ID:</strong> <span id="sessionId">(nuevo)</span></p>
+            <p><strong>Estado API:</strong> <span id="apiHealth">-</span></p>
+          </div>
+        </aside>
+
+        <section class="panel chat-area">
+          <div id="chat" class="chat"></div>
+
+          <form id="chatForm" class="composer">
+            <textarea
+              id="messageInput"
+              placeholder="Escribe un mensaje como si fuera un cliente de WhatsApp..."
+              rows="2"
+              required
+            ></textarea>
+            <button id="sendBtn" type="submit">Enviar</button>
+          </form>
+        </section>
+
+        <aside class="panel metrics">
+          <h2>Métricas</h2>
+
+          <div class="metric-card">
+            <p>Tokens entrada</p>
+            <strong id="inputTokens">0</strong>
+          </div>
+          <div class="metric-card">
+            <p>Tokens salida</p>
+            <strong id="outputTokens">0</strong>
+          </div>
+          <div class="metric-card">
+            <p>Tokens totales</p>
+            <strong id="totalTokens">0</strong>
+          </div>
+          <div class="metric-card">
+            <p>Costo estimado sesión (USD)</p>
+            <strong id="sessionCost">0.00000000</strong>
+          </div>
+
+          <div class="small-note">
+            El costo se estima con precios por 1M tokens configurados en <code>.env</code>.
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

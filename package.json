@@ -1,0 +1,26 @@
+{
+  "name": "whatsapp-web-chatbot-demo",
+  "version": "1.0.0",
+  "description": "Demo de chatbot estilo WhatsApp Web con Node.js, Express y OpenAI API",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "chatbot",
+    "openai",
+    "express",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.9.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "openai": "^4.104.0"
+  }
+}
